@@ -37,7 +37,7 @@ DATASET = [json.loads(line) for line in
 _lab_cache: dict[tuple[int, int], RagLab] = {}
 
 
-def load_lab(chunk_size: int = 90, overlap: int = 20) -> RagLab:
+def load_lab(chunk_size: int = 40, overlap: int = 20) -> RagLab:
     key = (chunk_size, overlap)
     if key not in _lab_cache:
         _lab_cache[key] = RagLab(_docs, chunk_size, overlap)
@@ -195,7 +195,7 @@ class Handler(BaseHTTPRequestHandler):
                 self._send([{"id": d.id, "title": d.title, "source": d.source,
                              "words": len(d.text.split())} for d in LAB.documents])
             elif path == "/api/evaluate":
-                top_k = _bounded_int(query.get("top_k", [4])[0], 4, 1, 8, "top_k")
+                top_k = _bounded_int(query.get("top_k", [3])[0], 3, 1, 8, "top_k")
                 result = LAB.run_dataset(DATASET, top_k)
                 record_history("evaluate", {"top_k": top_k,
                                             "summary": result["summary"]})
@@ -242,8 +242,8 @@ class Handler(BaseHTTPRequestHandler):
                 query = str(payload.get("query", "")).strip()
                 if not query:
                     return self._error(400, "query required")
-                top_k = _bounded_int(payload.get("top_k", 4), 4, 1, 8, "top_k")
-                chunk_size = _bounded_int(payload.get("chunk_size", 90), 90, 30, 300,
+                top_k = _bounded_int(payload.get("top_k", 3), 3, 1, 8, "top_k")
+                chunk_size = _bounded_int(payload.get("chunk_size", 40), 40, 30, 300,
                                           "chunk_size")
                 overlap = _bounded_int(payload.get("overlap", 20), 20, 0, 100,
                                        "overlap")

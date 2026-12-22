@@ -323,7 +323,7 @@ def synthesize(query: str, hits: list[dict], max_sentences: int = 4,
             sentence_terms = set(tokens(sentence))
             overlap = sum(idf.get(t, 1.0) for t in qt & sentence_terms)
             if subject and subject in sentence_terms:
-                overlap += 1.0  # lead with the sentence about the subject
+                overlap += 1.5  # lead with the sentence about the subject (definitions first)
             candidate = (overlap, hit["score"], sentence, chunk)
             if best is None or candidate[:2] > best[:2]:
                 best = candidate
@@ -333,6 +333,13 @@ def synthesize(query: str, hits: list[dict], max_sentences: int = 4,
     # Lead with the sentence that overlaps the query most, so definitions
     # come before supporting evidence.
     picked = sorted(picked, key=lambda x: (-x[0], -x[1]))[:max_sentences]
+    # Drop chunk-boundary fragments that are a prefix of a fuller sentence
+    # already picked (small chunks can split a sentence across chunks).
+    picked = [item for item in picked
+              if not any(other is not item
+                         and other[2].lower().startswith(item[2].lower().rstrip("."))
+                         and len(other[2]) > len(item[2])
+                         for other in picked)]
     parts = [f"{s} [{c.id}]" for _, _, s, c in picked]
     return " ".join(parts), [c.id for _, _, _, c in picked]
 
@@ -410,6 +417,10 @@ def retrieval_metrics(retrieved_doc_ids: list[str], expected: set[str]) -> dict:
     context precision (rank-weighted) and context recall."""
     if not expected:
         return {}
+    # Multiple chunks can come from one document; labelled metrics are
+    # document-level, so dedupe preserving rank (otherwise context
+    # precision can exceed 1.0 when two chunks share a document).
+    retrieved_doc_ids = list(dict.fromkeys(retrieved_doc_ids))
     k = len(retrieved_doc_ids)
     relevant = [1 if d in expected else 0 for d in retrieved_doc_ids]
     recall = len(set(retrieved_doc_ids) & expected) / len(expected)
@@ -439,7 +450,7 @@ def retrieval_metrics(retrieved_doc_ids: list[str], expected: set[str]) -> dict:
 # The lab
 # --------------------------------------------------------------------------- #
 class RagLab:
-    def __init__(self, documents: list[Document], chunk_size: int = 90, overlap: int = 20):
+    def __init__(self, documents: list[Document], chunk_size: int = 40, overlap: int = 20):
         self.documents = documents
         self.chunk_size = chunk_size
         self.overlap = overlap
@@ -447,7 +458,7 @@ class RagLab:
                        for c in chunk_document(d, chunk_size, overlap)]
         self.index = HybridIndex(self.chunks)
 
-    def ask(self, query: str, top_k: int = 4) -> dict:
+    def ask(self, query: str, top_k: int = 3) -> dict:
         started = time.perf_counter()
         guard = apply_guardrails(query)
         if not guard.allowed:
@@ -494,7 +505,7 @@ class RagLab:
             "metrics": evaluate(guard.cleaned_query, answer, cited, strong, latency),
         }
 
-    def run_dataset(self, rows: list[dict], top_k: int = 4) -> dict:
+    def run_dataset(self, rows: list[dict], top_k: int = 3) -> dict:
         results = []
         for row in rows:
             result = self.ask(row["question"], top_k)
