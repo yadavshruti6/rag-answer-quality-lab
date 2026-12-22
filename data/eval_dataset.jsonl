@@ -1,0 +1,20 @@
+{"id": "q1", "question": "What is Retrieval Augmented Generation and why does grounding reduce hallucination?", "expected_doc_ids": ["rag-basics"], "expected_keywords": ["retriever", "generator", "hallucination"]}
+{"id": "q2", "question": "What does faithfulness measure in RAG evaluation?", "expected_doc_ids": ["eval-metrics"], "expected_keywords": ["faithfulness", "supported", "context"]}
+{"id": "q3", "question": "How does TF-IDF weight terms for ranking?", "expected_doc_ids": ["vector-search"], "expected_keywords": ["frequency", "rarity", "ranking"]}
+{"id": "q4", "question": "Why use overlapping chunks?", "expected_doc_ids": ["chunking"], "expected_keywords": ["overlap", "boundary", "context"]}
+{"id": "q5", "question": "What is hallucination and how do citations help?", "expected_doc_ids": ["hallucination"], "expected_keywords": ["hallucination", "citation", "source"]}
+{"id": "q6", "question": "What should production RAG systems log and monitor?", "expected_doc_ids": ["production"], "expected_keywords": ["log", "latency", "faithfulness"]}
+{"id": "q7", "question": "What is the trade-off of small versus large chunks?", "expected_doc_ids": ["chunking"], "expected_keywords": ["precision", "context", "token"]}
+{"id": "q8", "question": "How does hybrid retrieval improve recall?", "expected_doc_ids": ["vector-search"], "expected_keywords": ["hybrid", "sparse", "dense", "recall"]}
+{"id": "q9", "question": "How does Reciprocal Rank Fusion merge BM25 and dense rankings?", "expected_doc_ids": ["hybrid-retrieval"], "expected_keywords": ["fusion", "rank", "bm25"]}
+{"id": "q10", "question": "Why does reranking improve context precision?", "expected_doc_ids": ["reranking"], "expected_keywords": ["reranker", "precision", "relevant"]}
+{"id": "q11", "question": "How should expansion terms be weighted in query rewriting?", "expected_doc_ids": ["query-rewriting"], "expected_keywords": ["expansion", "weighted", "precision"]}
+{"id": "q12", "question": "What do input guardrails screen for?", "expected_doc_ids": ["guardrails"], "expected_keywords": ["injection", "guardrails", "personal"]}
+{"id": "q13", "question": "What is the difference between context precision and context recall?", "expected_doc_ids": ["context-metrics"], "expected_keywords": ["precision", "recall", "ranked"]}
+{"id": "q14", "question": "How does caching reduce latency and cost?", "expected_doc_ids": ["caching-cost"], "expected_keywords": ["caching", "latency", "cost"]}
+{"id": "q15", "question": "How does monitoring detect corpus drift and stale documents?", "expected_doc_ids": ["drift-monitoring"], "expected_keywords": ["drift", "stale", "monitoring"]}
+{"id": "q16", "question": "When should a RAG system abstain instead of answering?", "expected_doc_ids": ["abstention"], "expected_keywords": ["abstention", "evidence", "refusing"]}
+{"id": "q17", "question": "What does answer relevance measure?", "expected_doc_ids": ["eval-metrics"], "expected_keywords": ["relevance", "question"]}
+{"id": "q18", "question": "Why is extractive synthesis auditable?", "expected_doc_ids": ["hallucination"], "expected_keywords": ["extractive", "auditable", "sentences"]}
+{"id": "q19", "question": "What does BM25 reward in ranking?", "expected_doc_ids": ["hybrid-retrieval"], "expected_keywords": ["bm25", "exact", "length"]}
+{"id": "q20", "question": "What should output guardrails verify about citations?", "expected_doc_ids": ["guardrails"], "expected_keywords": ["citation", "unsupported", "claims"]}

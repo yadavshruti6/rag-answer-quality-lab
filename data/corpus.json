@@ -1,0 +1,86 @@
+[
+ {
+  "id": "rag-basics",
+  "title": "RAG Fundamentals",
+  "source": "lab-notes",
+  "text": "Retrieval Augmented Generation combines a retriever with a generator. The retriever finds relevant passages from a knowledge base and the generator answers using those passages as context. Grounding answers in retrieved evidence reduces hallucination because claims can be checked against sources. Chunk size controls how much context each retrieved passage contains, while overlap preserves information across chunk boundaries."
+ },
+ {
+  "id": "eval-metrics",
+  "title": "RAG Evaluation Metrics",
+  "source": "lab-notes",
+  "text": "Faithfulness measures whether every claim in an answer is supported by the retrieved context. Answer relevance measures whether the answer addresses the actual question asked. Citation coverage measures how many retrieved sources are actually cited in the final answer. Latency measures end to end response time and matters for production user experience. A high faithfulness score with low relevance means the answer is grounded but off topic."
+ },
+ {
+  "id": "vector-search",
+  "title": "Vector Search and TF-IDF",
+  "source": "lab-notes",
+  "text": "TF-IDF weights terms by frequency in a document and rarity across the corpus, making distinctive terms more important for ranking. Dense vector embeddings capture semantic similarity beyond exact keyword matching. Hybrid retrieval combines sparse keyword search with dense embeddings to improve recall. Cosine similarity is commonly used to rank passages by closeness to a query vector."
+ },
+ {
+  "id": "chunking",
+  "title": "Chunking Strategies",
+  "source": "lab-notes",
+  "text": "Small chunks improve retrieval precision but may lose surrounding context needed to answer. Large chunks preserve context but dilute relevance and increase token cost. Overlapping chunks reduce the risk that an answer is split across a boundary. The best chunk size depends on document structure and question type, so it should be tuned with experiments on a labelled evaluation dataset."
+ },
+ {
+  "id": "hallucination",
+  "title": "Hallucination Risks",
+  "source": "lab-notes",
+  "text": "Hallucination occurs when a model generates confident claims that are not supported by evidence. Citation requirements force each claim to point back to a source passage. Extractive answer synthesis copies sentences from retrieved passages, which makes grounding auditable. Abstaining when no relevant context is retrieved is safer than inventing an answer."
+ },
+ {
+  "id": "production",
+  "title": "Production RAG Systems",
+  "source": "lab-notes",
+  "text": "Production RAG systems log queries, retrieved contexts, citations, latency and evaluation scores for every answer. Regression tests on a fixed evaluation dataset catch quality drops before deployment. Caching frequent queries and indexes reduces latency and cost. Monitoring faithfulness over time detects corpus drift and stale documents."
+ },
+ {
+  "id": "hybrid-retrieval",
+  "title": "Hybrid Retrieval and Rank Fusion",
+  "source": "lab-notes",
+  "text": "Hybrid retrieval runs sparse keyword search such as BM25 alongside dense vector search and merges the rankings. Reciprocal Rank Fusion combines ranked lists by summing one over sixty plus rank, so no score calibration between systems is needed. BM25 rewards exact term matches with term frequency saturation and document length normalisation. Hybrid search improves recall because keyword search catches rare identifiers that embeddings may blur, while dense search catches paraphrases that keywords miss."
+ },
+ {
+  "id": "reranking",
+  "title": "Reranking Retrieved Passages",
+  "source": "lab-notes",
+  "text": "A reranker reorders the candidate passages from a fast retriever using more expensive relevance features before they reach the generator. Cross encoders score the query and passage together and usually improve precision at the top ranks. Reranking only the top candidate pool keeps latency low while pushing the most relevant evidence first. Better ranking improves context precision because relevant chunks appear above irrelevant ones in the prompt."
+ },
+ {
+  "id": "query-rewriting",
+  "title": "Query Rewriting and Expansion",
+  "source": "lab-notes",
+  "text": "Query rewriting expands acronyms and synonyms so retrieval matches documents that use different vocabulary than the user. Expansion terms should be weighted lower than original terms to protect precision. Rewriting can also decompose a multi part question into sub questions that are retrieved separately. Logging the rewritten query makes retrieval failures debuggable instead of mysterious."
+ },
+ {
+  "id": "guardrails",
+  "title": "Guardrails and Prompt Injection",
+  "source": "lab-notes",
+  "text": "Input guardrails screen user queries for prompt injection attempts that try to override system instructions. Guardrails also redact personal information such as email addresses and phone numbers before logging. Output guardrails verify that every claim carries a citation and block answers with unsupported statements. Defence in depth layers input screening, grounded synthesis and citation checks so one failure does not expose users."
+ },
+ {
+  "id": "context-metrics",
+  "title": "Context Precision and Context Recall",
+  "source": "lab-notes",
+  "text": "Context precision measures whether relevant chunks are ranked above irrelevant chunks in the retrieved context. Context recall measures whether the retrieved context contains all the information needed to answer the question. High precision with low recall means the context is focused but incomplete. Recall at k, mean reciprocal rank and nDCG score the ranking itself against labelled relevant passages."
+ },
+ {
+  "id": "caching-cost",
+  "title": "Caching, Cost and Latency Budgets",
+  "source": "lab-notes",
+  "text": "Caching frequent queries and their retrieved contexts reduces latency and inference cost in production systems. A latency budget forces trade offs between candidate pool size, reranking depth and answer quality. Token cost grows with chunk size and top k, so context should be as small as quality allows. Monitoring cost per query alongside faithfulness prevents silent budget blowouts."
+ },
+ {
+  "id": "drift-monitoring",
+  "title": "Corpus Drift and Monitoring",
+  "source": "lab-notes",
+  "text": "Corpus drift happens when documents change but the index and evaluation dataset stay stale. Monitoring faithfulness and retrieval hit rate over time detects stale documents before users complain. Scheduled reindexing and dataset refresh keep the knowledge base aligned with reality. Alerting on metric regressions turns evaluation from a one time report into a production safeguard."
+ },
+ {
+  "id": "abstention",
+  "title": "Abstention and Calibrated Refusal",
+  "source": "lab-notes",
+  "text": "Abstention means refusing to answer when retrieved evidence is too weak to ground a claim. A calibrated refusal threshold trades coverage for trustworthiness in high stakes domains. Systems should explain that no grounded answer was found instead of inventing one. Measuring abstention rate alongside accuracy prevents a model from gaming quality scores by refusing everything."
+ }
+]
