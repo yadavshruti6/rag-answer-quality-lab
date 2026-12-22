@@ -3,7 +3,7 @@
 [![CI](https://github.com/yadavshruti6/rag-answer-quality-lab/actions/workflows/ci.yml/badge.svg)](https://github.com/yadavshruti6/rag-answer-quality-lab/actions/workflows/ci.yml)
 ![Python](https://img.shields.io/badge/python-3.10%2B-blue)
 ![Dependencies](https://img.shields.io/badge/dependencies-zero-brightgreen)
-![Tests](https://img.shields.io/badge/tests-37%20passing-brightgreen)
+![Tests](https://img.shields.io/badge/tests-38%20passing-brightgreen)
 ![License](https://img.shields.io/badge/license-MIT-lightgrey)
 
 A production-style evaluation lab for Retrieval Augmented Generation: **guardrails → query rewriting → hybrid BM25 + TF-IDF retrieval (Reciprocal Rank Fusion) → feature reranking → extractive cited synthesis → RAG-triad evaluation**, over a labelled dataset, with an experiment grid and persisted run history so retrieval is tuned scientifically instead of guessed.
@@ -12,19 +12,19 @@ Built for the **UrSpayce AI Labs — RAG Answer Quality Lab** track by **Shruti 
 
 ## Verified results (reproduce with `GET /api/evaluate`)
 
-20 labelled questions · 14 documents · default config (chunk 90, top-k 4):
+20 labelled questions · 14 documents · default config (chunk 40, overlap 20, top-k 3 — tuned on the experiment grid below):
 
 | Metric | Score | | Metric | Score |
 |---|---|---|---|---|
-| Overall score | **91.22 / 100** | | Recall@k / Context recall | **1.000** |
+| Overall score | **93.11 / 100** | | Recall@k / Context recall | **1.000** |
 | Faithfulness (token) | **1.000** | | Retrieval hit rate | **1.000** |
-| Claim faithfulness | **1.000** | | Context precision | 0.900 |
-| Answer relevance | 0.911 | | MRR / nDCG@k | 0.900 / 0.926 |
-| Citation coverage / density | **1.000 / 1.000** | | Keyword coverage | 0.867 |
+| Claim faithfulness | **1.000** | | Context precision | 0.925 |
+| Answer relevance | 0.889 | | MRR / nDCG@k | 0.925 / 0.945 |
+| Citation coverage / density | 0.817 / **1.000** | | Keyword coverage | 0.850 |
 | Hallucination risk | **0.000** | | Latency | ~1 ms / query |
-| Context relevance | 0.533 | | Abstentions | 0 |
+| Context relevance | 0.689 | | Abstentions | 0 |
 
-Experiment grid (chunk size × top-k, 9 configs): best is **chunk 50, top-k 2 → 93.10 overall**, showing smaller, more focused context wins on this corpus — exactly the kind of decision the lab exists to make with data. Precision@k is 0.30 because most questions have a single labelled document while top-k returns 4 chunks; that is reported honestly, not hidden.
+Experiment grid (chunk size × top-k, 9 configs): best is **chunk 50, top-k 2 → 93.10 overall**, showing smaller, more focused context wins on this corpus — exactly the kind of decision the lab exists to make with data. The shipped default (chunk 40, top-k 3 → 93.11) keeps answer relevance higher (0.889 vs 0.835) at the same overall score. Precision@k is 0.60 because most questions have a single labelled document while top-k returns 3 chunks; that is reported honestly, not hidden. Labelled metrics dedupe chunks from the same document, so context precision can never exceed 1.0 (regression-tested).
 
 ## Architecture
 
@@ -59,6 +59,7 @@ python -m backend.app          # http://localhost:8000
 docker compose up --build
 # or
 make run
+# deploy: vercel.json + api/index.py adapt the same stdlib handler for Vercel
 ```
 
 ## API
@@ -86,7 +87,7 @@ make run
 ## Tests
 
 ```bash
-python -m unittest discover -s tests -v   # 37 tests: engine + live API
+python -m unittest discover -s tests -v   # 38 tests: engine + live API
 make test
 ```
 
@@ -102,7 +103,7 @@ backend/app.py    stdlib REST API: logging, validation, rate limit, history,
 frontend/         dashboard: sample chips, metric cards, SVG quality chart,
                   contexts with score breakdown, history table
 data/             corpus.json (14 docs) + eval_dataset.jsonl (20 labelled Qs)
-tests/            37 unit + API tests        docs/ARCHITECTURE.md
+tests/            38 unit + API tests        docs/ARCHITECTURE.md
 Dockerfile · docker-compose.yml · Makefile · pyproject.toml
 ```
 
