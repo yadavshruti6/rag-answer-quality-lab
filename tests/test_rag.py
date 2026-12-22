@@ -153,6 +153,14 @@ class TestRetrievalMetrics(unittest.TestCase):
         self.assertEqual(metrics["recall_at_k"], 0.0)
         self.assertEqual(metrics["mrr"], 0.0)
 
+    def test_duplicate_chunks_same_doc_precision_capped(self):
+        # Regression: two chunks from the expected document must not push
+        # context precision above 1.0.
+        metrics = retrieval_metrics(["a", "a", "b"], {"a"})
+        self.assertLessEqual(metrics["context_precision"], 1.0)
+        self.assertEqual(metrics["context_precision"], 1.0)
+        self.assertEqual(metrics["precision_at_k"], 0.5)
+
     def test_no_labels_empty(self):
         self.assertEqual(retrieval_metrics(["a"], set()), {})
 
