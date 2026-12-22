@@ -1,0 +1,16 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "rag-answer-quality-lab"
+version = "2.0.0"
+description = "Grounded cited RAG answers with hybrid retrieval, reranking, guardrails and RAG-triad evaluation. Zero dependencies."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "Shruti Yadav" }]
+keywords = ["rag", "evaluation", "bm25", "tfidf", "faithfulness", "retrieval"]
+
+[tool.setuptools]
+packages = ["backend"]
