@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RAG Answer Quality Lab — grounded answers, measured quality</title>
+<meta name="description" content="Hybrid BM25+TF-IDF retrieval, reranking, guardrails and RAG-triad evaluation with cited, auditable answers.">
+<link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+<header>
+  <div class="hero">
+    <h1>🔬 RAG Answer Quality Lab</h1>
+    <p class="tagline">Grounded, cited answers — with the quality <em>measured</em>, not claimed.</p>
+    <div class="pipeline" aria-label="pipeline">
+      <span>🛡️ Guardrails</span><i>→</i><span>✏️ Query rewrite</span><i>→</i>
+      <span>🔎 Hybrid BM25 + TF-IDF</span><i>→</i><span>🏆 Rerank</span><i>→</i>
+      <span>📌 Cited answer</span><i>→</i><span>📊 RAG-triad eval</span>
+    </div>
+    <p class="stats" id="stats">loading corpus…</p>
+  </div>
+</header>
+
+<main>
+  <section class="card">
+    <label for="q">Ask the corpus</label>
+    <textarea id="q">What does faithfulness measure in RAG evaluation?</textarea>
+    <div class="chips" id="chips"></div>
+    <div class="row">
+      <label>Top-K <input id="topk" type="number" value="4" min="1" max="8"></label>
+      <label>Chunk size <input id="chunk" type="number" value="90" min="30" max="300"></label>
+      <button id="ask">Ask &amp; Evaluate</button>
+      <button id="eval" class="ghost">Run Eval Dataset (20 Qs)</button>
+      <button id="exp" class="ghost">Run Experiments</button>
+      <a class="button ghost" href="/api/report" download>⬇ Export Report</a>
+    </div>
+    <p id="status" class="status" role="status"></p>
+  </section>
+
+  <section class="card" id="answerCard" hidden>
+    <h2>Answer <span id="badges"></span></h2>
+    <p id="answer" class="answer"></p>
+    <p id="rewrite" class="muted"></p>
+    <h3>Retrieved contexts <span class="muted">(score = rerank · BM25 · TF-IDF · coverage)</span></h3>
+    <div id="contexts"></div>
+  </section>
+
+  <section class="grid" id="metrics" aria-label="metrics"></section>
+
+  <section class="card" id="chartCard" hidden>
+    <h2>Quality chart</h2>
+    <div id="chart"></div>
+  </section>
+
+  <section class="card">
+    <h2>Dataset / experiment results</h2>
+    <div id="results" class="muted">No run yet — hit “Run Eval Dataset”.</div>
+  </section>
+
+  <section class="card">
+    <h2>Experiment history <span class="muted">(persisted server-side)</span></h2>
+    <div id="history" class="muted">—</div>
+  </section>
+</main>
+
+<footer>
+  Built by <strong>Shruti Yadav</strong> · B.Tech ECE, IIIT Kota 2027 ·
+  AI-assisted development disclosed in README · API docs at <code>/api/docs</code>
+</footer>
+<script src="/app.js"></script>
+</body>
+</html>

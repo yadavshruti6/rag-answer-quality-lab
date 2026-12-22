@@ -1,0 +1,70 @@
+:root{
+  --bg:#0b0e1f; --card:#161b38; --card2:#10142c; --line:#2b3163;
+  --text:#eef0ff; --muted:#9aa3c7; --accent:#6366f1; --cyan:#22d3ee;
+  --green:#34d399; --amber:#fbbf24; --red:#f87171; --radius:16px;
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;
+  background:radial-gradient(1000px 500px at 80% -10%,#1e2a6b 0,transparent 60%),var(--bg);
+  color:var(--text);line-height:1.55}
+header{padding:44px 6vw 30px;background:linear-gradient(120deg,rgba(49,46,129,.85),rgba(14,116,144,.75));
+  border-bottom:1px solid var(--line)}
+h1{margin:0;font-size:clamp(28px,4.5vw,44px);letter-spacing:-.02em}
+.tagline{font-size:clamp(15px,2vw,19px);color:#dbe4ff;margin:8px 0 18px}
+.pipeline{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.pipeline span{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);
+  padding:6px 12px;border-radius:999px;font-size:13px;font-weight:600}
+.pipeline i{color:var(--cyan);font-style:normal}
+.stats{color:#bcd0ff;font-size:14px;margin:16px 0 0}
+main{padding:24px 6vw;display:grid;gap:18px;max-width:1200px;margin:0 auto}
+.card{background:linear-gradient(180deg,var(--card),var(--card2));
+  border:1px solid var(--line);border-radius:var(--radius);padding:20px;
+  box-shadow:0 12px 32px rgba(0,0,0,.35)}
+.card h2{margin:0 0 12px;font-size:20px}
+.card h3{margin:18px 0 8px;font-size:15px;color:#c7cdf5}
+label{font-weight:600;font-size:14px}
+textarea{width:100%;min-height:72px;border-radius:12px;padding:12px;margin-top:8px;
+  background:#0d1128;color:var(--text);border:1px solid var(--line);font:inherit}
+textarea:focus,input:focus{outline:2px solid var(--cyan);outline-offset:1px}
+input{width:76px;padding:8px;border-radius:8px;background:#0d1128;color:var(--text);
+  border:1px solid var(--line);margin-left:6px}
+.row{display:flex;gap:14px;flex-wrap:wrap;align-items:center;margin-top:14px}
+button,.button{background:linear-gradient(135deg,var(--accent),#0891b2);color:#fff;border:0;
+  padding:11px 18px;border-radius:10px;cursor:pointer;font-weight:700;font-size:14px;
+  text-decoration:none;display:inline-block;transition:transform .12s,filter .12s}
+button:hover,.button:hover{filter:brightness(1.15);transform:translateY(-1px)}
+button:disabled{opacity:.55;cursor:wait;transform:none}
+.ghost{background:#232a5c}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.chip{background:#1c2250;border:1px solid var(--line);color:#c7cdf5;padding:6px 12px;
+  border-radius:999px;font-size:13px;cursor:pointer;font-weight:500}
+.chip:hover{border-color:var(--cyan);color:#fff}
+.status{min-height:20px;color:var(--amber);font-size:14px;margin:10px 0 0}
+.answer{font-size:17px;background:#0d1128;border:1px solid var(--line);
+  border-radius:12px;padding:16px}
+.badge{display:inline-block;padding:2px 10px;border-radius:999px;font-size:12px;
+  font-weight:700;margin-left:8px;vertical-align:middle}
+.badge.ok{background:rgba(52,211,153,.18);color:var(--green)}
+.badge.warn{background:rgba(251,191,36,.18);color:var(--amber)}
+.badge.bad{background:rgba(248,113,113,.18);color:var(--red)}
+.muted{color:var(--muted);font-size:14px}
+.ctx{border-left:3px solid var(--cyan);padding:10px 14px;margin:10px 0;
+  background:#0d1128;border-radius:0 10px 10px 0}
+.ctx b{color:var(--cyan)}
+.ctx p{margin:6px 0 0;color:#d5daf5}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px}
+.metric{background:linear-gradient(180deg,var(--card),var(--card2));
+  border:1px solid var(--line);border-radius:14px;padding:16px}
+.metric span{color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:.06em}
+.metric b{font-size:28px;display:block;margin-top:4px}
+.metric .bar{height:6px;background:#232a5c;border-radius:99px;margin-top:10px;overflow:hidden}
+.metric .bar i{display:block;height:100%;background:linear-gradient(90deg,var(--accent),var(--cyan))}
+table{width:100%;border-collapse:collapse;font-size:14px}
+td,th{padding:8px;border-bottom:1px solid var(--line);text-align:left}
+th{color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:.05em}
+tr.best td{background:rgba(52,211,153,.10);font-weight:700}
+.hit{color:var(--green);font-weight:700}.miss{color:var(--red);font-weight:700}
+svg text{fill:var(--muted);font-size:12px}
+footer{padding:22px 6vw 34px;color:var(--muted);text-align:center;font-size:14px}
+code{background:#232a5c;padding:1px 6px;border-radius:6px}
+@media(max-width:640px){main{padding:16px 4vw}.row{gap:10px}button,.button{flex:1;text-align:center}}
